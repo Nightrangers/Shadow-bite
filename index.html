@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>SHADOWBITE X</title>
+
+<style>
+
+:root{
+--neon:#00ffff;
+}
+
+body{
+margin:0;
+background:black;
+color:var(--neon);
+font-family:Consolas,monospace;
+transition:0.4s;
+}
+
+/* BOOT */
+
+#boot{
+position:fixed;
+width:100%;
+height:100%;
+background:black;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:28px;
+text-align:center;
+color:var(--neon);
+}
+
+/* MAIN */
+
+#main{
+display:none;
+padding:40px;
+}
+
+/* TITLE */
+
+h1{
+text-align:center;
+font-size:50px;
+text-shadow:0 0 20px var(--neon);
+}
+
+/* CREATOR */
+
+.creator{
+text-align:center;
+margin-bottom:30px;
+font-size:20px;
+text-shadow:0 0 15px var(--neon);
+}
+
+/* MENU */
+
+.menu{
+display:flex;
+justify-content:center;
+gap:15px;
+flex-wrap:wrap;
+margin-bottom:30px;
+}
+
+.column{
+border:2px solid var(--neon);
+padding:6px 14px;
+cursor:pointer;
+font-size:14px;
+transition:0.3s;
+}
+
+.column:hover{
+background:var(--neon);
+color:black;
+}
+
+/* CONTENT */
+
+.content{
+max-width:700px;
+margin:auto;
+text-align:center;
+}
+
+/* INPUT */
+
+button{
+background:black;
+color:var(--neon);
+border:2px solid var(--neon);
+padding:6px 12px;
+cursor:pointer;
+}
+
+input{
+background:black;
+border:2px solid var(--neon);
+color:var(--neon);
+padding:6px;
+}
+
+/* CANVAS */
+
+canvas{
+background:black;
+border:2px solid var(--neon);
+box-shadow:0 0 15px var(--neon);
+}
+
+a{
+color:var(--neon);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BOOT SCREEN -->
+
+<div id="boot">
+<div id="bootText"></div>
+</div>
+
+<!-- MAIN SITE -->
+
+<div id="main">
+
+<h1>SHADOWBITE X</h1>
+
+<div class="creator">Failure is the only key to success</div>
+
+<div class="menu">
+
+<div class="column" onclick="about()">ABOUT</div>
+<div class="column" onclick="ais()">AI's</div>
+<div class="column" onclick="dashboard()">AI DASHBOARD</div>
+
+
+</div>
+
+<div id="content" class="content">
+Select a feature.
+</div>
+
+</div>
+
+<script>
+
+/* NEON COLOR CYCLE */
+
+let colors=[
+"#00ffff",
+"#ff00ff",
+"#39ff14",
+"#ff3131",
+"#ffff00",
+"#00e5ff"
+]
+
+let ci=0
+
+setInterval(()=>{
+document.documentElement.style.setProperty("--neon",colors[ci])
+ci++
+if(ci>=colors.length)ci=0
+},1200)
+
+/* BOOT SEQUENCE */
+
+let lines=[
+"Initializing SHADOWBITE X...",
+"Loading encryption modules...",
+"Activating cyber defense AI...",
+"Scanning secure networks...",
+"System Ready",
+"System made by Rijuvish"
+]
+
+let i=0
+
+function boot(){
+
+if(i<lines.length){
+
+document.getElementById("bootText").innerText=lines[i]
+
+i++
+
+setTimeout(boot,1200)
+
+}
+
+else{
+
+setTimeout(()=>{
+document.getElementById("boot").style.display="none"
+document.getElementById("main").style.display="block"
+},1200)
+
+}
+
+}
+
+boot()
+
+/* ABOUT */
+
+function about(){
+
+document.getElementById("content").innerHTML=`
+
+<p>
+SHADOWBITE X is a futuristic cyber intelligence interface powered by AI tools.
+</p>
+
+<h3>Official Websites</h3>
+
+<a href="https://swag-of-horror.netlify.app/" target="_blank">
+Swag of Horror
+</a>
+
+<br><br>
+
+<a href="https://cypher-guard-ai.netlify.app/" target="_blank">
+Cypher Guard AI
+</a>
+
+<br><br>
+
+<a href="https://firewall-x.netlify.app/" target="_blank">
+Firewall X
+</a>
+
+`
+
+}
+
+/* AI COLUMN */
+
+function ais(){
+
+document.getElementById("content").innerHTML=`
+
+<h3>AI SYSTEMS</h3>
+
+<button onclick="aiChat()">AI Assistant</button>
+<button onclick="passwordAI()">Password Strength AI</button>
+<button onclick="threatAI()">Cyber Threat AI</button>
+<button onclick="encryptAI()">Encryption Generator</button>
+<button onclick="randomPass()">Random Password AI</button>
+
+<div id="aiBox"></div>
+
+`
+
+}
+
+/* AI CHAT */
+
+function aiChat(){
+
+document.getElementById("aiBox").innerHTML=`
+
+<br>
+<input id="aiInput" placeholder="Ask AI">
+<button onclick="runAI()">Ask</button>
+<p id="aiOutput"></p>
+
+`
+
+}
+
+function runAI(){
+
+let q=document.getElementById("aiInput").value.toLowerCase()
+let out=""
+
+if(q.includes("hello")) out="AI: Hello human."
+else if(q.includes("who made you")) out="AI: System made by Rijuvish."
+else if(q.includes("cyber")) out="AI: Cybersecurity protects systems."
+else if(q.includes("ai")) out="AI: Artificial Intelligence simulates human thinking."
+else out="AI: Processing..."
+
+document.getElementById("aiOutput").innerText=out
+
+}
+
+/* PASSWORD AI */
+
+function passwordAI(){
+
+document.getElementById("aiBox").innerHTML=`
+
+<br>
+<input id="pass" placeholder="Enter password">
+<button onclick="checkPass()">Scan</button>
+<p id="passOut"></p>
+
+`
+
+}
+
+function checkPass(){
+
+let p=document.getElementById("pass").value
+let score=0
+
+if(p.length>8)score++
+if(/[A-Z]/.test(p))score++
+if(/[0-9]/.test(p))score++
+if(/[^A-Za-z0-9]/.test(p))score++
+
+let msg=["Very Weak","Weak","Medium","Strong","Ultra Secure"]
+
+document.getElementById("passOut").innerText="Security Level: "+msg[score]
+
+}
+
+/* THREAT AI */
+
+function threatAI(){
+
+let threats=[
+"Network Stable",
+"Suspicious packet detected",
+"Firewall defending attack",
+"AI monitoring system",
+"No threat detected"
+]
+
+document.getElementById("aiBox").innerHTML=
+"<p>"+threats[Math.floor(Math.random()*threats.length)]+"</p>"
+
+}
+
+/* ENCRYPTION AI */
+
+function encryptAI(){
+
+document.getElementById("aiBox").innerHTML=`
+
+<br>
+<input id="enc" placeholder="Enter text">
+<button onclick="encrypt()">Encrypt</button>
+<p id="encOut"></p>
+
+`
+
+}
+
+function encrypt(){
+
+let t=document.getElementById("enc").value
+
+let r=btoa(t)
+
+document.getElementById("encOut").innerText="Encrypted: "+r
+
+}
+
+/* RANDOM PASSWORD */
+
+function randomPass(){
+
+let chars="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%"
+
+let pass=""
+
+for(let i=0;i<12;i++){
+
+pass+=chars[Math.floor(Math.random()*chars.length)]
+
+}
+
+document.getElementById("aiBox").innerHTML="<p>Generated Password: "+pass+"</p>"
+
+}
+
+/* AI DASHBOARD */
+
+function dashboard(){
+
+document.getElementById("content").innerHTML=`
+
+<h3>AI SYSTEM DASHBOARD</h3>
+
+<p id="cpu"></p>
+<p id="network"></p>
+<p id="threat"></p>
+
+`
+
+setInterval(()=>{
+
+document.getElementById("cpu").innerText=
+"CPU Intelligence Load: "+Math.floor(Math.random()*100)+"%"
+
+document.getElementById("network").innerText=
+"Network Activity: "+Math.floor(Math.random()*500)+" packets"
+
+document.getElementById("threat").innerText=
+"Threat Detection Score: "+Math.floor(Math.random()*10)
+
+},1000)
+
+}
+
+
+</script>
+
+</body>
+</html>
